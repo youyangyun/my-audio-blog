@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tom's Audio Lab</title>
+    <!-- 引入 Tailwind CSS 强力驱动样式 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body {
+            background-color: #0d0e12;
+            color: #e2e8f0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        /* 微调表格滚动条样式 */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #151821;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2d3142;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+
+    <div class="max-w-5xl mx-auto space-y-14">
+        
+        <!-- ================= HEADER SECTION ================= -->
+        <header class="space-y-4">
+            <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Tom's Audio Lab</h1>
+            <p class="text-xs sm:text-sm font-bold tracking-widest text-[#2ee5b5] uppercase">
+                DIGITAL AUDIO WORKSTATION & SIGNAL CHAIN RESEARCH
+            </p>
+            <p class="text-gray-400 leading-relaxed text-sm sm:text-base max-w-4xl pt-2">
+                欢迎来到我的音乐空间。这里主要记录关于传统独奏乐器录音、现代数字音频工作站（DAW）信号链混音流变，以及硬件建模动态/均衡插件的微调与动态追踪心得。专注于声音美学与极限制式下的音频后制优化。
+            </p>
+        </header>
+
+        <hr class="border-[#1e2330]">
+
+        <!-- ================= SECTION 1: NOTES ================= -->
+        <section class="space-y-6">
+            <!-- 标题 + 延伸对齐线 -->
+            <div class="flex items-center gap-4">
+                <h2 class="text-lg font-bold text-white shrink-0">混音技术笔记与信号链</h2>
+                <div class="h-[1px] bg-[#1e2330] grow"></div>
+            </div>
+            
+            <!-- 卡片容器 -->
+            <div class="bg-[#13161f] border border-[#1e2330] rounded-xl p-6 sm:p-8 space-y-5 shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        01. 传统木管独奏的特定频段精确控制
+                    </h3>
+                    <span class="inline-block bg-[#162933] text-[#2eaae5] text-xs font-bold px-3 py-1 rounded tracking-wider self-start sm:self-center">
+                        DYNAMIC EQ
+                    </span>
+                </div>
+                
+                <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+                    在天然乐器（如竹笛）的近场录音中，高频部分的“膜鸣空气感”是乐器本身的灵魂特征，而非环境噪声。在后制中盲目使用低通滤波器会扼杀声音的灵性。应采用高精细度的动态均衡器，针对演奏高音区时偶尔爆发的过载瞬态进行外科手术式的避让。
+                </p>
+                
+                <!-- 内部警示卡片 -->
+                <div class="bg-[#171a24] border-l-4 border-[#e5a92e] p-4 rounded-r-lg space-y-2">
+                    <div class="text-[#e5a92e] font-bold text-sm flex items-center gap-1.5">
+                        💡 关键控制流：
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        使用高级数字EQ（如 Pro-Q 4）开启 Dynamic 模式，锁定特定高频频段，将 Threshold 调整到刚好触发，仅在强奏瞬态进行适度衰减，保留常态下的自然本底空气感。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 2: COMPARISON TABLE ================= -->
+        <section class="space-y-6">
+            <!-- 标题 + 延伸对齐线 -->
+            <div class="flex items-center gap-4">
+                <h2 class="text-lg font-bold text-white shrink-0">🎛️ 顶级混响插件横向大比拼</h2>
+                <div class="h-[1px] bg-[#1e2330] grow"></div>
+            </div>
+            <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+                为了让音频后制中对声学空间有更全方位的横向坐标感知，我们直接将 <span class="text-white font-semibold">TC Electronic VSS4 HD</span> 与目前音频界几款“顶流”混响插件进行对比。由于 VSS4 HD 属于纯粹的真实空间模拟（True Stereo）路线，而其他插件各自身怀绝技，此处从核心技术、声学听感特质、针对竹笛（含笛膜气声）的混音表现三个维度进行深度解构：
+            </p>
+
+            <!-- 响应式表格容器 -->
+            <div class="overflow-x-auto custom-scrollbar border border-[#1e2330] rounded-xl bg-[#13161f]">
+                <table class="w-full text-left border-collapse min-w-[700px]">
+                    <thead>
+                        <tr class="bg-[#171a24] border-b border-[#1e2330]">
+                            <th class="p-4 text-sm font-bold text-gray-300 w-1/4">插件名称</th>
+                            <th class="p-4 text-sm font-bold text-gray-300 w-1/4">核心技术路线</th>
+                            <th class="p-4 text-sm font-bold text-gray-300 w-1/4">声学听感特质</th>
+                            <th class="p-4 text-sm font-bold text-gray-300 w-1/4">针对竹笛（含笛膜气声）的表现</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[#1e2330] text-sm">
+                        <!-- 行 1 -->
+                        <tr class="hover:bg-[#161924] transition-colors">
+                            <td class="p-4 font-bold text-[#2ee5b5] space-y-1">
+                                <div>TC Electronic</div>
+                                <div>VSS4 HD</div>
+                            </td>
+                            <td class="p-4 text-gray-300 space-y-1">
+                                <div>纯算法物理空间模拟</div>
+                                <div class="text-xs text-gray-500">(源自旗舰 System 6000)</div>
+                            </td>
+                            <td class="p-4 text-gray-300 leading-relaxed">
+                                极致通透、尊贵、声场凝聚力极强。它的反射声极其高级，能完美还原物理大厅的深度感。
+                            </td>
+                            <td class="p-4 space-y-2 leading-relaxed">
+                                <div class="text-[#e5a92e] font-bold text-xs">【顶配民乐选择】</div>
+                                <div class="text-gray-300">尾音极干净，不会污染竹笛的高频。通过调低 Early Gain 可以获得极具仙气和呼吸感的空灵大厅感。</div>
+                            </td>
+                        </tr>
+                        <!-- 行 2 -->
+                        <tr class="hover:bg-[#161924] transition-colors">
+                            <td class="p-4 font-bold text-[#2eaae5] space-y-1">
+                                <div>UAD</div>
+                                <div>Lexicon 480L</div>
+                            </td>
+                            <td class="p-4 text-gray-300 space-y-1">
+                                <div>复古硬件算法模拟</div>
+                                <div class="text-xs text-gray-500">(80年代经典机架之王)</div>
+                            </td>
+                            <td class="p-4 text-gray-300 leading-relaxed">
+                                浓郁、温暖、带有磁性的颗粒感。它是流行乐人声的黄金标准，其尾音 (Tail) 有一种极具音乐感的“染色”。
+                            </td>
+                            <td class="p-4 space-y-2 leading-relaxed">
+                                <div class="text-[#e5a92e] font-bold text-xs">【情感抒情神仙组合】</div>
+                                <div class="text-gray-300">它的中高频非常迷人。用来混抒情大曲笛时，能赋予笛声一种类似老唱片般的厚实度与丰满度，但高频细腻度不如 VSS4 清澈。</div>
+                            </td>
+                        </tr>
+                        <!-- 行 3 -->
+                        <tr class="hover:bg-[#161924] transition-colors">
+                            <td class="p-4 font-bold text-[#2eaae5] space-y-1">
+                                <div>Strymon</div>
+                                <div>BigSky</div>
+                            </td>
+                            <td class="p-4 text-gray-300 space-y-1">
+                                <div>算法现代染色混响</div>
+                                <div class="text-xs text-gray-500">(特别是 Cloud/Chorale 引擎)</div>
+                            </td>
+                            <td class="p-4 text-gray-300 leading-relaxed">
+                                极其浪漫、华丽、超现实的梦幻感。它的尾音非常宽宽。
+                            </td>
+                            <td class="p-4 space-y-2 leading-relaxed">
+                                <div class="text-[#e5a92e] font-bold text-xs">【古风/仙侠剧大杀器】</div>
+                                <div class="text-gray-300">如果吹奏古风编曲，BigSky 的...</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 3: CHECKLIST ================= -->
+        <section class="space-y-6">
+            <!-- 标题 + 延伸对齐线 -->
+            <div class="flex items-center gap-4">
+                <h2 class="text-lg font-bold text-white shrink-0">💡 混音师的终极盘点</h2>
+                <div class="h-[1px] bg-[#1e2330] grow"></div>
+            </div>
+            
+            <div class="bg-[#13161f] border border-[#1e2330] rounded-xl p-6 sm:p-8 space-y-4 shadow-xl">
+                <!-- 条目 1 -->
+                <div class="flex items-start gap-3">
+                    <span class="text-[#2ee5b5] mt-1 text-base">✓</span>
+                    <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                        追求“维也纳金色大厅”正统、尊贵、清澈、不糊气声：<span class="text-white font-bold">毫无疑问选 TC Electronic VSS4 HD</span>。
+                    </p>
+                </div>
+                <!-- 条目 2 -->
+                <div class="flex items-start gap-3">
+                    <span class="text-[#2ee5b5] mt-1 text-base">✓</span>
+                    <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                        追求“古风、仙侠、不食人间烟火”的云雾飘渺感：<span class="text-white font-bold">选 Strymon BigSky</span>。
+                    </p>
+                </div>
+                <!-- 条目 3 -->
+                <div class="flex items-start gap-3">
+                    <span class="text-[#2ee5b5] mt-1 text-base">✓</span>
+                    <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                        追求“八九十年代流行乐、带有温暖粘合感”的复古人声质感：<span class="text-white font-bold">选 UAD Lexicon 480L</span>。
+                    </p>
+                </div>
+                <!-- 条目 4 -->
+                <div class="flex items-start gap-3">
+                    <span class="text-[#2ee5b5] mt-1 text-base">✓</span>
+                    <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                        追求“好莱坞电影大片、宏大交响乐团”的真实融合度：<span class="text-white font-bold">选 LiquidSonics Seventh Heaven (第七天堂)</span>。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 4: LINK GATEWAYS ================= -->
+        <section class="space-y-6">
+            <!-- 标题 + 延伸对齐线 -->
+            <div class="flex items-center gap-4">
+                <h2 class="text-lg font-bold text-white shrink-0">常用音频工具与大厂传送门</h2>
+                <div class="h-[1px] bg-[#1e2330] grow"></div>
+            </div>
+            
+            <!-- 完美的网格自适应排列 -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+                <!-- 1. Universal Audio (UAD) -->
+                <a href="https://www.uaudio.com" target="_blank" rel="noopener noreferrer" 
+                   class="bg-[#13161f] hover:bg-[#1a1f2c] border border-[#1e2330] hover:border-[#2ee5b5] rounded-xl p-5 flex items-center justify-start text-left h-24 sm:h-28 transition-all group cursor-pointer shadow-md">
+                    <span class="text-white font-medium text-sm group-hover:text-[#2ee5b5] transition-colors leading-snug">
+                        Universal Audio (UAD)
+                    </span>
+                </a>
+                
+                <!-- 2. FabFilter -->
+                <a href="https://www.fabfilter.com" target="_blank" rel="noopener noreferrer" 
+                   class="bg-[#13161f] hover:bg-[#1a1f2c] border border-[#1e2330] hover:border-[#2ee5b5] rounded-xl p-5 flex items-center justify-start text-left h-24 sm:h-28 transition-all group cursor-pointer shadow-md">
+                    <span class="text-white font-medium text-sm group-hover:text-[#2ee5b5] transition-colors leading-snug">
+                        FabFilter
+                    </span>
+                </a>
+                
+                <!-- 3. Soundtoys -->
+                <a href="https://www.soundtoys.com" target="_blank" rel="noopener noreferrer" 
+                   class="bg-[#13161f] hover:bg-[#1a1f2c] border border-[#1e2330] hover:border-[#2ee5b5] rounded-xl p-5 flex items-center justify-start text-left h-24 sm:h-28 transition-all group cursor-pointer shadow-md">
+                    <span class="text-white font-medium text-sm group-hover:text-[#2ee5b5] transition-colors leading-snug">
+                        Soundtoys
+                    </span>
+                </a>
+                
+                <!-- 4. Waves Audio -->
+                <a href="https://www.waves.com" target="_blank" rel="noopener noreferrer" 
+                   class="bg-[#13161f] hover:bg-[#1a1f2c] border border-[#1e2330] hover:border-[#2ee5b5] rounded-xl p-5 flex items-center justify-start text-left h-24 sm:h-28 transition-all group cursor-pointer shadow-md">
+                    <span class="text-white font-medium text-sm group-hover:text-[#2ee5b5] transition-colors leading-snug">
+                        Waves Audio
+                    </span>
+                </a>
+                
+                <!-- 5. Pulsar Audio -->
+                <a href="https://pulsar.audio" target="_blank" rel="noopener noreferrer" 
+                   class="bg-[#13161f] hover:bg-[#1a1f2c] border border-[#1e2330] hover:border-[#2ee5b5] rounded-xl p-5 flex items-center justify-start text-left h-24 sm:h-28 transition-all group cursor-pointer shadow-md">
+                    <span class="text-white font-medium text-sm group-hover:text-[#2ee5b5] transition-colors leading-snug">
+                        Pulsar Audio
+                    </span>
+                </a>
+
+                <!-- 6. Softube (新增) -->
+                <a href="https://www.softube.com" target="_blank" rel="noopener noreferrer" 
+                   class="bg-[#13161f] hover:bg-[#1a1f2c] border border-[#1e2330] hover:border-[#2ee5b5] rounded-xl p-5 flex items-center justify-start text-left h-24 sm:h-28 transition-all group cursor-pointer shadow-md">
+                    <span class="text-white font-medium text-sm group-hover:text-[#2ee5b5] transition-colors leading-snug">
+                        Softube
+                    </span>
+                </a>
+
+                <!-- 7. Plugin Alliance (新增) -->
+                <a href="https://www.plugin-alliance.com" target="_blank" rel="noopener noreferrer" 
+                   class="bg-[#13161f] hover:bg-[#1a1f2c] border border-[#1e2330] hover:border-[#2ee5b5] rounded-xl p-5 flex items-center justify-start text-left h-24 sm:h-28 transition-all group cursor-pointer shadow-md">
+                    <span class="text-white font-medium text-sm group-hover:text-[#2ee5b5] transition-colors leading-snug">
+                        Plugin Alliance
+                    </span>
+                </a>
+
+                <!-- 8. Valhalla DSP (新增) -->
+                <a href="https://valhalladsp.com" target="_blank" rel="noopener noreferrer" 
+                   class="bg-[#13161f] hover:bg-[#1a1f2c] border border-[#1e2330] hover:border-[#2ee5b5] rounded-xl p-5 flex items-center justify-start text-left h-24 sm:h-28 transition-all group cursor-pointer shadow-md">
+                    <span class="text-white font-medium text-sm group-hover:text-[#2ee5b5] transition-colors leading-snug">
+                        Valhalla DSP
+                    </span>
+                </a>
+
+                <!-- 9. Black Rooster Audio (新增) -->
+                <a href="https://blackroosteraudio.com" target="_blank" rel="noopener noreferrer" 
+                   class="bg-[#13161f] hover:bg-[#1a1f2c] border border-[#1e2330] hover:border-[#2ee5b5] rounded-xl p-5 flex items-center justify-start text-left h-24 sm:h-28 transition-all group cursor-pointer shadow-md">
+                    <span class="text-white font-medium text-sm group-hover:text-[#2ee5b5] transition-colors leading-snug">
+                        Black Rooster
+                    </span>
+                </a>
+                
+                <!-- 10. Logic Pro Studio -->
+                <a href="https://www.apple.com/logic-pro" target="_blank" rel="noopener noreferrer" 
+                   class="bg-[#13161f] hover:bg-[#1a1f2c] border border-[#1e2330] hover:border-[#2ee5b5] rounded-xl p-5 flex items-center justify-start text-left h-24 sm:h-28 transition-all group cursor-pointer shadow-md">
+                    <span class="text-white font-medium text-sm group-hover:text-[#2ee5b5] transition-colors leading-snug">
+                        Logic Pro Studio
+                    </span>
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
